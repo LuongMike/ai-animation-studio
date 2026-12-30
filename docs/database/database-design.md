@@ -33,3 +33,15 @@ H2-equivalent test migration: `backend/src/test/resources/db/migration-h2/V1__ph
   `content_type`, `size_bytes`, `created_at`, `updated_at`.
   Indexed on `(user_id, created_at DESC)` and `(user_id, category)`.
   Binary content is stored outside PostgreSQL via `StorageAdapter` (local dev fallback on drive `D:` only; R2/MinIO later).
+- V11: `video_project` and `video_project_asset` (Slice 2A):
+  `video_project` holds `id`, `user_id`, `title`, `story_description`, `duration_seconds` (≥ 15),
+  `aspect_ratio` (`16:9`, `9:16`, `1:1`, `4:5`, `21:9`), `status` (`DRAFT` initially),
+  `created_at`, `updated_at`; indexed on `(user_id, created_at DESC)`.
+  `video_project_asset` links `project_id` → `asset_id` with composite primary key and an index on `asset_id`.
+  Asset ownership is verified by the application layer when attaching assets.
+- V11: `video_project` and `video_project_asset` (Slice 2A):
+  `video_project` holds `id`, `user_id`, `title`, `story_description`, `duration_seconds` (≥ 15),
+  `aspect_ratio` (`16:9`, `9:16`, `1:1`, `4:5`, `21:9`), `status` (`DRAFT` initially),
+  `created_at`, `updated_at`; indexed on `(user_id, created_at DESC)`.
+  `video_project_asset` links `project_id` → `asset_id` with composite primary key and an index on `asset_id`.
+  Asset ownership is verified by the application layer when attaching assets.

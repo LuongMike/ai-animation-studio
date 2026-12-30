@@ -27,6 +27,9 @@ import type {
   AssetCategory,
   AssetQuery,
   AssetUpdateRequest,
+  AspectRatioOption,
+  ProjectProfile,
+  ProjectRequest,
 } from '@/types/auth';
 
 const SYSTEM_HEALTH_PATH = '/api/v1/system/health';
@@ -37,6 +40,7 @@ const ADMIN_PERMISSIONS_PATH = '/api/v1/admin/permissions';
 const ADMIN_LOGS_PATH = '/api/v1/admin/logs';
 const CREDENTIALS_PATH = '/api/v1/credentials';
 const ASSETS_PATH = '/api/v1/assets';
+const PROJECTS_PATH = '/api/v1/projects';
 
 function apiUrl(path: string): string {
   const base = clientConfig.apiBaseUrl.replace(/\/$/, '');
@@ -280,6 +284,22 @@ export const apiClient = {
       return response.blob();
     });
   },
+
+  listProjects: (query: { page?: number; size?: number; keyword?: string } = {}) => {
+    const params = new URLSearchParams();
+    params.set('page', String(query.page ?? 0));
+    params.set('size', String(query.size ?? 10));
+    if (query.keyword) params.set('keyword', query.keyword);
+    return request<PagedResponse<ProjectProfile>>(`${PROJECTS_PATH}?${params.toString()}`);
+  },
+  listProjectAspectRatios: () => request<AspectRatioOption[]>(`${PROJECTS_PATH}/aspect-ratios`),
+  getProject: (id: string) => request<ProjectProfile>(`${PROJECTS_PATH}/${id}`),
+  createProject: (body: ProjectRequest) =>
+    request<ProjectProfile>(PROJECTS_PATH, { method: 'POST', ...jsonBody(body) }),
+  updateProject: (id: string, body: ProjectRequest) =>
+    request<ProjectProfile>(`${PROJECTS_PATH}/${id}`, { method: 'PUT', ...jsonBody(body) }),
+  deleteProject: (id: string) =>
+    request<void>(`${PROJECTS_PATH}/${id}`, { method: 'DELETE' }),
 
   listAuditLogs: (query: AuditLogQuery = {}) => {
     const params = new URLSearchParams();

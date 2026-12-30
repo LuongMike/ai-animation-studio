@@ -206,3 +206,35 @@ export interface AssetUpdateRequest {
   name: string;
   category: string;
 }
+
+export interface AspectRatioOption {
+  code: string;
+  label: string;
+}
+
+export interface ProjectAssetRef {
+  id: string;
+  name: string;
+  assetType: string;
+  previewUrl: string;
+}
+
+export interface ProjectProfile {
+  id: string;
+  title: string;
+  storyDescription: string;
+  durationSeconds: number;
+  aspectRatio: string;
+  status: string;
+  assets: ProjectAssetRef[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectRequest {
+  title: string;
+  storyDescription: string;
+  durationSeconds: number;
+  aspectRatio: string;
+  assetIds: string[];
+}

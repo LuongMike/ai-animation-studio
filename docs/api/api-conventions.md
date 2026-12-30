@@ -44,3 +44,23 @@ Browser requests use `/api/*` on the Next.js origin; `next.config.ts` rewrites t
 | GET | `/api/v1/assets/{id}/content` | `asset:read` | Authenticated image/audio preview (owner only) |
 | POST | `/api/v1/assets` (`multipart/form-data`: `name`, `category`, `file`) | `asset:write` | Upload image/audio (max 10 MB) |
 | PUT, DELETE | `/api/v1/assets/{id}` | `asset:write` | Rename/recategorise or delete own asset |
+
+### Video projects (Slice 2A)
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| GET | `/api/v1/projects` | `project:read` | Page of own projects (`page`, `size`, `keyword`) |
+| GET | `/api/v1/projects/aspect-ratios` | `project:read` | Supported aspect ratio catalogue |
+| GET | `/api/v1/projects/{id}` | `project:read` | Project detail with attached asset references |
+| POST | `/api/v1/projects` | `project:write` | Create project (`title`, `storyDescription`, `durationSeconds` ≥ 15, `aspectRatio`, `assetIds` 1–20) |
+| PUT | `/api/v1/projects/{id}` | `project:write` | Update own project and attached asset list |
+| DELETE | `/api/v1/projects/{id}` | `project:write` | Delete own project |
+
+### Video projects (Slice 2A)
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| GET | `/api/v1/projects` | `project:read` | Page of own projects (`page`, `size`, `keyword`) |
+| GET | `/api/v1/projects/aspect-ratios` | `project:read` | Supported aspect ratio catalogue |
+| GET | `/api/v1/projects/{id}` | `project:read` | Project detail with attached asset references |
+| POST | `/api/v1/projects` | `project:write` | Create project (`title`, `storyDescription`, `durationSeconds` ≥ 15, `aspectRatio`, `assetIds` 1–20) |
+| PUT | `/api/v1/projects/{id}` | `project:write` | Update own project and attached asset list |
+| DELETE | `/api/v1/projects/{id}` | `project:write` | Delete own project |

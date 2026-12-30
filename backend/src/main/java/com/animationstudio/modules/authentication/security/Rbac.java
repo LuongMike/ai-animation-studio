@@ -16,6 +16,8 @@ public final class Rbac {
     public static final String P_CREDENTIAL_MANAGE = "credential:manage";
     public static final String P_ASSET_READ = "asset:read";
     public static final String P_ASSET_WRITE = "asset:write";
+    public static final String P_PROJECT_READ = "project:read";
+    public static final String P_PROJECT_WRITE = "project:write";
     public static final String P_ADMIN_USERS_READ = "admin:users:read";
     public static final String P_ADMIN_USERS_WRITE = "admin:users:write";
     public static final String P_ADMIN_ROLES_WRITE = "admin:roles:write";
