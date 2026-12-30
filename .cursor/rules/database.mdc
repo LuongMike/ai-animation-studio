@@ -1,0 +1,14 @@
+---
+description: PostgreSQL and Flyway migration rules
+globs: ["backend/src/main/resources/db/migration/**", "backend/src/main/resources/application*.yml"]
+alwaysApply: false
+---
+
+# Database rules
+
+- PostgreSQL is the only primary database.
+- All schema changes use sequential Flyway versioned migrations (`V1__...`, `V2__...`); never modify an applied migration.
+- Hibernate `ddl-auto` must stay `validate`; `open-in-view` must stay `false`.
+- Do not commit database credentials; use `DB_*` and `POSTGRES_*` env vars.
+- Index foreign keys and columns used by list queries; avoid `SELECT *` in custom SQL.
+- Test migrations against real PostgreSQL before merging.

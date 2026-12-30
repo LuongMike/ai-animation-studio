@@ -1,0 +1,16 @@
+# Production profile — secrets must come from the environment.
+spring:
+  jpa:
+    show-sql: false
+  flyway:
+    clean-disabled: true
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.animationstudio: INFO

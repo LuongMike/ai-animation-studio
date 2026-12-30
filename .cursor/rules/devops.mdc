@@ -1,0 +1,21 @@
+---
+description: Docker, Compose, Nginx, and CI rules
+globs: ["infrastructure/**", "scripts/**", ".github/workflows/**", ".env.example"]
+alwaysApply: false
+---
+
+# DevOps rules
+
+- Keep dev and prod Compose files separate (`compose.dev.yml`, `compose.prod.yml`).
+- Production Compose must not publish PostgreSQL or Redis ports; use the internal network only.
+- Pass environment variables explicitly; do not assume Spring Boot loads arbitrary `.env` files.
+- Attach the repository-root `.env` via `env_file` and validate with
+  `docker compose --env-file .env -f <file> config --quiet` after edits
+  (use `.env.example` when `.env` is absent, e.g. in CI).
+- Keep `POSTGRES_*` and `DB_*` aligned; never pass real passwords on command lines.
+- Behind Nginx, set `server.forward-headers-strategy` (framework) via
+  `SERVER_FORWARD_HEADERS_STRATEGY` rather than unused proxy flags.
+- Persistent volumes required for PostgreSQL and Redis data.
+- Health checks required for all Compose services.
+- Use pinned GitHub Actions versions in CI; never depend on undefined secrets.
+- Nginx is production-only foundation; do not make it mandatory for local development.

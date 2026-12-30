@@ -1,0 +1,14 @@
+---
+description: Testing and validation rules
+globs: ["**/*Test.java", "scripts/**", ".github/workflows/**"]
+alwaysApply: false
+---
+
+# Testing rules
+
+- Never skip or disable failing tests to make a build green.
+- Backend: JUnit 5 + Spring Boot Test; `mvnw clean verify` must pass before completing backend work.
+- Frontend: `npm run lint`, `npm run typecheck`, `npm run build` must all pass.
+- Infrastructure: `docker compose config` must pass for both dev and prod files.
+- Validation scripts must stop on failure (`$ErrorActionPreference = 'Stop'`), return correct exit codes, and never print secret values.
+- Do not report a security scanner as passed when the tool is not installed.

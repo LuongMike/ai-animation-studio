@@ -1,0 +1,65 @@
+# =============================================================================
+# Secrets and real environment files
+# =============================================================================
+.env
+.env.*
+!.env.example
+
+# Local overrides
+*.local
+*.secrets
+*.pem
+*.key
+*.p12
+*.jks
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# =============================================================================
+# Node / Next.js
+# =============================================================================
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.turbo/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+frontend/.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# =============================================================================
+# Java / Maven
+# =============================================================================
+backend/target/
+*.class
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# =============================================================================
+# IDE / OS
+# =============================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# Logs / runtime data
+# =============================================================================
+logs/
+*.log
+.data/
+tmp/

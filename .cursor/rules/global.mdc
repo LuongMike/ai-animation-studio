@@ -1,0 +1,16 @@
+---
+description: Global rules for all work in the AI Animation Studio repository
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Global rules
+
+- This repository is a **Modular Monolith** in Phase 0 (technical foundation only).
+- Do NOT implement business features (auth, users, assets, AI, marketplace, video editing) until explicitly asked in a later phase.
+- Read `AGENTS.md` first, then the relevant skill in `skills/` and the area rule in `.cursor/rules/`.
+- Never hardcode credentials or commit `.env`, `.env.dev`, `.env.prod`, or real secrets.
+- Never expose secrets through `NEXT_PUBLIC_*` variables.
+- Keep documentation in `docs/` truthful to the actual implementation.
+- Use Maven Wrapper (`backend/mvnw.cmd` / `backend/mvnw`) for backend builds.
+- Prefer small, testable changes; run validation scripts under `scripts/` before finishing.

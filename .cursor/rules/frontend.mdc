@@ -1,0 +1,15 @@
+---
+description: Frontend Next.js App Router rules
+globs: ["frontend/**"]
+alwaysApply: false
+---
+
+# Frontend rules
+
+- Next.js App Router, React 19, TypeScript `strict: true`, Tailwind CSS v4, shadcn/ui, Zustand.
+- Keep the required `src/` directory structure (`app`, `components/{ui,layout,shared}`, `features`, `hooks`, `lib`, `services`, `stores`, `types`, `config`).
+- Browser-safe `NEXT_PUBLIC_*` values only; server-only URLs belong in `BACKEND_INTERNAL_URL` used by `next.config.ts` rewrites.
+- Use `@/` path alias; prefer server components unless interactivity requires `'use client'`.
+- Components follow shadcn/ui conventions (`cn()` in `src/lib/utils.ts`).
+- Keep `npm run lint`, `npm run typecheck`, and `npm run build` passing.
+- Do not implement product features in Phase 0.

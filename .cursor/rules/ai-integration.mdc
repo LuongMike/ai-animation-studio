@@ -1,0 +1,13 @@
+---
+description: Rules for future Google Gemini / Veo BYOK integrations
+globs: ["backend/src/main/java/com/animationstudio/infrastructure/**", "backend/src/main/java/com/animationstudio/modules/**"]
+alwaysApply: false
+---
+
+# AI integration rules (future phases)
+
+- Phase 0: NO Google Gemini or Veo client code. Placeholders in `.env.example` and `application.yml` are configuration only.
+- Users bring their own Google AI API keys (BYOK). Treat keys as secrets: never log them, never send them to the browser, never commit them.
+- Put provider clients under `com.animationstudio.infrastructure` and orchestration under `modules`; isolate provider-specific types behind interfaces.
+- Use explicit timeouts, retries with backoff, and structured error handling before any live API call.
+- Document new provider configuration in `.env.example` and `docs/deployment/environment-setup.md` in the same change.

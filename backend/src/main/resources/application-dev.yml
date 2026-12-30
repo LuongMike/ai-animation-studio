@@ -1,0 +1,18 @@
+# Development profile — local PostgreSQL, CORS for Next.js dev server.
+spring:
+  jpa:
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    clean-disabled: true
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.animationstudio: DEBUG

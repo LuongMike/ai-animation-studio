@@ -1,0 +1,17 @@
+---
+description: Backend Spring Boot rules for Java 21 modular monolith
+globs: ["backend/**"]
+alwaysApply: false
+---
+
+# Backend rules
+
+- Base package: `com.animationstudio` with `common/`, `modules/`, `infrastructure/`.
+- Layer boundaries: `common` holds cross-cutting config and health; `modules` holds business modules (Phase 1+); `infrastructure` holds technical adapters.
+- Spring Boot 3.x / Java 21; Maven Wrapper only; no Lombok unless agreed.
+- `spring.jpa.hibernate.ddl-auto: validate` and `spring.jpa.open-in-view: false` always.
+- Map environment variables explicitly with `${VAR:default}`; do not rely on arbitrary `.env` auto-loading.
+- Google AI / R2 credentials and Redis must remain optional at startup.
+- Public endpoints: only `/actuator/health`, `/actuator/health/**`, `/actuator/info`, `/api/v1/system/health`.
+- Never disable Spring Security globally; Phase 0 denies remaining routes until Phase 1 auth.
+- Create Flyway migrations in `backend/src/main/resources/db/migration` as `V<n>__<description>.sql`; never edit applied migrations.
