@@ -23,6 +23,10 @@ import type {
   CredentialRequest,
   CredentialValidation,
   CredentialModel,
+  AssetProfile,
+  AssetCategory,
+  AssetQuery,
+  AssetUpdateRequest,
 } from '@/types/auth';
 
 const SYSTEM_HEALTH_PATH = '/api/v1/system/health';
@@ -32,6 +36,7 @@ const ADMIN_USERS_PATH = '/api/v1/admin/users';
 const ADMIN_PERMISSIONS_PATH = '/api/v1/admin/permissions';
 const ADMIN_LOGS_PATH = '/api/v1/admin/logs';
 const CREDENTIALS_PATH = '/api/v1/credentials';
+const ASSETS_PATH = '/api/v1/assets';
 
 function apiUrl(path: string): string {
   const base = clientConfig.apiBaseUrl.replace(/\/$/, '');
@@ -90,7 +95,9 @@ async function request<T>(
   if (token) {
     headers.set('Authorization', `Bearer ${token}`);
   }
-  if (init?.body && !headers.has('Content-Type')) {
+  // Never force application/json on FormData (browser must set the multipart boundary)
+  // or on bodyless requests such as /auth/refresh.
+  if (init?.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
 
@@ -223,6 +230,56 @@ export const apiClient = {
     request<CredentialModel[]>(`${CREDENTIALS_PATH}/${id}/models`),
   deleteCredential: (id: string) =>
     request<void>(`${CREDENTIALS_PATH}/${id}`, { method: 'DELETE' }),
+
+  listAssets: (query: AssetQuery = {}) => {
+    const params = new URLSearchParams();
+    params.set('page', String(query.page ?? 0));
+    params.set('size', String(query.size ?? 10));
+    if (query.keyword) params.set('keyword', query.keyword);
+    if (query.category) params.set('category', query.category);
+    return request<PagedResponse<AssetProfile>>(`${ASSETS_PATH}?${params.toString()}`);
+  },
+  listAssetCategories: () => request<AssetCategory[]>(`${ASSETS_PATH}/categories`),
+  uploadAsset: (body: { name: string; category: string; file: File }) => {
+    const data = new FormData();
+    data.append('name', body.name);
+    data.append('category', body.category);
+    data.append('file', body.file);
+    return request<AssetProfile>(ASSETS_PATH, { method: 'POST', body: data });
+  },
+  updateAsset: (id: string, body: AssetUpdateRequest) =>
+    request<AssetProfile>(`${ASSETS_PATH}/${id}`, { method: 'PUT', ...jsonBody(body) }),
+  deleteAsset: (id: string) =>
+    request<void>(`${ASSETS_PATH}/${id}`, { method: 'DELETE' }),
+  /** Fetches protected media as a Blob so <img>/<audio> can display it with Bearer auth. */
+  fetchAssetContent: (previewUrl: string): Promise<Blob> => {
+    const token = useAuthStore.getState().accessToken;
+    const headers = new Headers({ Accept: 'image/*,audio/*,*/*' });
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    return fetch(apiUrl(previewUrl), {
+      headers,
+      credentials: 'include',
+      cache: 'no-store',
+    }).then(async (response) => {
+      if (response.status === 401) {
+        const newToken = await refreshAccessToken();
+        if (newToken) {
+          headers.set('Authorization', `Bearer ${newToken}`);
+          const retry = await fetch(apiUrl(previewUrl), {
+            headers,
+            credentials: 'include',
+            cache: 'no-store',
+          });
+          if (retry.ok) return retry.blob();
+          throw new ApiError(retry.status, 'ASSET_CONTENT_UNAVAILABLE');
+        }
+      }
+      if (!response.ok) {
+        throw new ApiError(response.status, 'ASSET_CONTENT_UNAVAILABLE');
+      }
+      return response.blob();
+    });
+  },
 
   listAuditLogs: (query: AuditLogQuery = {}) => {
     const params = new URLSearchParams();

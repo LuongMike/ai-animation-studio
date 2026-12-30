@@ -20,3 +20,27 @@ All other paths are denied (`403`) in Phase 0 until authentication is introduced
 ## Frontend access
 Browser requests use `/api/*` on the Next.js origin; `next.config.ts` rewrites them to
 `BACKEND_INTERNAL_URL`, keeping backend host details and any secrets server-side.
+
+## Implemented in Phase 1
+
+### Authentication & profile (Slice 1A)
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| POST | `/api/v1/auth/register`, `/login`, `/refresh`, `/logout`, `/forgot-password`, `/reset-password` | Public | JWT session lifecycle |
+| GET, PUT | `/api/v1/users/me` | `profile:read` | Own profile |
+
+### BYOK credentials (Slice 1B)
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| GET | `/api/v1/credentials`, `/capabilities`, `/{id}/models` | `credential:manage` | List profiles, capability catalogue, live model list |
+| POST, PUT, DELETE | `/api/v1/credentials`, `/{id}` | `credential:manage` | Create/update/delete encrypted profiles |
+| POST | `/api/v1/credentials/{id}/validate` | `credential:manage` | Live validation with the user's key |
+
+### Asset library (Slice 1C)
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| GET | `/api/v1/assets` | `asset:read` | Page of own assets (`page`, `size`, `keyword`, `category`) |
+| GET | `/api/v1/assets/categories` | `asset:read` | Category catalogue |
+| GET | `/api/v1/assets/{id}/content` | `asset:read` | Authenticated image/audio preview (owner only) |
+| POST | `/api/v1/assets` (`multipart/form-data`: `name`, `category`, `file`) | `asset:write` | Upload image/audio (max 10 MB) |
+| PUT, DELETE | `/api/v1/assets/{id}` | `asset:write` | Rename/recategorise or delete own asset |

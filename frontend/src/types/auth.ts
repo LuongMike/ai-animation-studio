@@ -178,3 +178,31 @@ export interface CredentialModel {
   displayName: string;
   capability: string;
 }
+export interface AssetProfile {
+  id: string;
+  name: string;
+  assetType: string;
+  category: string;
+  contentType: string;
+  sizeBytes: number;
+  previewUrl: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AssetCategory {
+  code: string;
+  label: string;
+}
+
+export interface AssetQuery {
+  page?: number;
+  size?: number;
+  keyword?: string;
+  category?: string;
+}
+
+export interface AssetUpdateRequest {
+  name: string;
+  category: string;
+}

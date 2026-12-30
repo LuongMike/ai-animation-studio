@@ -49,7 +49,11 @@ app:
     from: no-reply@animation-studio.local
     reset-page-url: http://localhost:3031/reset-password
   credentials:
-    encryption-key: 9cyIdUu7a7z9PnGaqHF6yzMpgsNo0J0SArBg7iw+Iss=
+    encryption-key: ${CREDENTIAL_ENCRYPTION_KEY:}
+  storage:
+    local:
+      enabled: true
+      root: ${ASSET_LOCAL_DIR:D:/LuongSolution/ai-animation-studio/backend/.data/assets-test}
   security:
     jwt:
       secret: test-only-jwt-secret-value-that-is-long-enough-for-hs256-signing-0001

@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   ClipboardCheck,
+  Image,
   KeyRound,
   LayoutDashboard,
   ScrollText,
@@ -16,6 +17,7 @@ export interface NavItem {
   labelKey:
     | 'navDashboard'
     | 'navCredentials'
+    | 'navAssets'
     | 'navModeration'
     | 'navUsers'
     | 'navRoles'
@@ -31,6 +33,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', icon: LayoutDashboard, labelKey: 'navDashboard', group: 'workspace' },
   { href: '/workspace/credentials', icon: KeyRound, labelKey: 'navCredentials', permission: 'credential:manage', group: 'workspace' },
+  { href: '/workspace/assets', icon: Image, labelKey: 'navAssets', permission: 'asset:read', group: 'workspace' },
   { href: '/moderation', icon: ClipboardCheck, labelKey: 'navModeration', permission: 'moderation:read', group: 'platform' },
   { href: '/admin/users', icon: Users, labelKey: 'navUsers', permission: 'admin:users:read', group: 'platform' },
   { href: '/admin/roles', icon: ShieldCheck, labelKey: 'navRoles', permission: 'admin:permissions:write', group: 'platform' },

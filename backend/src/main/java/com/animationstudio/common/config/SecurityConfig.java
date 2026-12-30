@@ -108,6 +108,8 @@ public class SecurityConfig {
                         .hasAuthority(Rbac.P_PROFILE_READ)
                         .requestMatchers("/api/v1/credentials", "/api/v1/credentials/**")
                         .hasAuthority(Rbac.P_CREDENTIAL_MANAGE)
+                        .requestMatchers("/api/v1/assets", "/api/v1/assets/**")
+                        .hasAuthority(Rbac.P_ASSET_READ)
                         .requestMatchers("/api/v1/admin/users", "/api/v1/admin/users/**")
                         .hasAuthority(Rbac.P_ADMIN_USERS_READ)
                         .requestMatchers("/api/v1/admin/permissions", "/api/v1/admin/permissions/**")

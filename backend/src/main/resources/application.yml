@@ -132,6 +132,10 @@ app:
     reset-page-url: ${MAIL_RESET_PAGE_URL:http://localhost:3031/reset-password}
   credentials:
     encryption-key: ${CREDENTIAL_ENCRYPTION_KEY:}
+  storage:
+    local:
+      enabled: ${ASSET_LOCAL_ENABLED:true}
+      root: ${ASSET_LOCAL_DIR:}
   integration:
     google-ai:
       api-key: ${GOOGLE_AI_API_KEY:}

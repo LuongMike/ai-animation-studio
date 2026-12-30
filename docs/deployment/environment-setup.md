@@ -51,3 +51,10 @@ See `.env.example` for the complete documented list.
 
 ## BYOK credential encryption (Slice 1B)
 `CREDENTIAL_ENCRYPTION_KEY` is a 32-byte Base64 AES-256-GCM key used to encrypt each user's Google AI / Vertex credential at rest. Generate locally (for example `openssl rand -base64 32`), keep it in the gitignored `.env`, and never commit or expose it to the browser.
+
+## Local asset storage (Slice 1C)
+`ASSET_LOCAL_ENABLED=true` (default) activates `LocalStorageAdapter`, storing uploaded
+images/audio under `ASSET_LOCAL_DIR`. This path **must reside on drive `D:`** — the adapter
+rejects any other drive at startup so nothing is ever written to `C:`. Default in
+`.env.example`: `D:/LuongSolution/ai-animation-studio/backend/.data/assets` (gitignored).
+Leave `R2_*` blank; they remain optional until an R2/S3-compatible account is available.
