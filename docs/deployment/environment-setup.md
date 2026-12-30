@@ -48,3 +48,6 @@ See `.env.example` for the complete documented list.
 
 ## Gmail SMTP (password reset)
 `MAIL_ENABLED=true` enables reset emails via `spring.mail.*` / `app.mail.*` (see `.env.example`). Use a 16-character Gmail App Password in `MAIL_PASSWORD`, never the Gmail account password. `MAIL_FROM` should match `MAIL_USERNAME`.
+
+## BYOK credential encryption (Slice 1B)
+`CREDENTIAL_ENCRYPTION_KEY` is a 32-byte Base64 AES-256-GCM key used to encrypt each user's Google AI / Vertex credential at rest. Generate locally (for example `openssl rand -base64 32`), keep it in the gitignored `.env`, and never commit or expose it to the browser.

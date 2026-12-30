@@ -48,6 +48,8 @@ app:
     enabled: false
     from: no-reply@animation-studio.local
     reset-page-url: http://localhost:3031/reset-password
+  credentials:
+    encryption-key: 9cyIdUu7a7z9PnGaqHF6yzMpgsNo0J0SArBg7iw+Iss=
   security:
     jwt:
       secret: test-only-jwt-secret-value-that-is-long-enough-for-hs256-signing-0001
