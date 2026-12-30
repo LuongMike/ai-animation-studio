@@ -22,7 +22,14 @@ Cloudflare R2 integration, FFmpeg, AI orchestration, async workers, RabbitMQ, mi
 and production deployment.
 
 ## Roadmap (future phases, not implemented)
-1. Phase 1: identity, BYOK credentials, asset upload foundation
+1. Phase 1: identity, capability-scoped BYOK credentials, asset upload foundation
 2. Phase 2: Gemini-based asset analysis, script and storyboard generation
-3. Phase 3: Veo video generation, workspace review/editing, export
+3. Phase 3: Veo video generation (gated on user GCP credential), workspace review/editing, export
 4. Phase 4: marketplace and monetization
+
+## Cost & credential model
+Per [ADR-004](decisions/ADR-004-platform-pipeline-strict-byok.md), the platform owns the
+AI pipeline (orchestration, worker, FFmpeg, R2, workspace), while every external AI call
+runs strictly on the user's own credential profile (BYOK). There is no platform AI key,
+free trial, or automatic fallback. Admin manages the supported provider/model catalogue,
+not keys to call AI on behalf of users. Compute/storage costs remain platform-operated.

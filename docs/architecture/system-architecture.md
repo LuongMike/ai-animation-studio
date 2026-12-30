@@ -6,11 +6,11 @@ Modular monolith (single deployable Spring Boot application) plus a separate Nex
 ```
 Browser
   │
-  ├── HTTP :3000 ──▶ Next.js (frontend)
+  ├── HTTP :3031 ──▶ Next.js (frontend)
   │                     │ server-side rewrite (/api/*, /actuator/*)
   │                     │ BACKEND_INTERNAL_URL
-  └── HTTP :8080 ──▶ Spring Boot backend (com.animationstudio)
-                          ├── PostgreSQL (primary DB, Flyway)
+  └── HTTP :8081 ──▶ Spring Boot backend (com.animationstudio)
+                          ├── PostgreSQL (primary DB, Flyway) :5433
                           └── Redis (optional in Phase 0)
 
 Production Compose only:

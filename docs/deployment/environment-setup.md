@@ -8,6 +8,7 @@ See `.env.example` for the complete documented list.
 | PostgreSQL | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` | Yes for running backend/Compose |
 | Redis | `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `REDIS_REQUIRED` | No (`REDIS_REQUIRED=false`) |
 | Backend | `SPRING_PROFILES_ACTIVE`, `BACKEND_PORT`, `CORS_ALLOWED_ORIGINS`, `SERVER_FORWARD_HEADERS_STRATEGY`, `SPRING_JPA_SHOW_SQL`, `ACTUATOR_HEALTH_DETAILS_ENABLED` | Defaults provided |
+| Auth / JWT (Phase 1A) | `JWT_SECRET`, `JWT_ISSUER`, `JWT_ACCESS_TTL_SECONDS`, `JWT_REFRESH_TTL_SECONDS`, `COOKIE_SECURE`, `AUTH_RATE_LIMIT_MAX_ATTEMPTS`, `AUTH_RATE_LIMIT_WINDOW_SECONDS`, `AUTH_DEV_RESET_TOKEN`, `ADMIN_BOOTSTRAP_ENABLED`, `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD_HASH`, `DATA_INIT_*` | `JWT_SECRET` required for `prod`; bootstrap and dev reset token disabled in `prod` |
 | Frontend | `NEXT_PUBLIC_API_BASE_URL`, `BACKEND_INTERNAL_URL`, `FRONTEND_PORT` | Defaults provided |
 | Google AI (future) | `GOOGLE_AI_API_KEY`, `GOOGLE_AI_MODEL` | No |
 | Cloudflare R2 (future) | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_BASE_URL` | No |
@@ -31,8 +32,19 @@ See `.env.example` for the complete documented list.
 
 ## Rules
 - Copy `.env.example` to `.env` for local use; `.env` and `.env.*` (except `.env.example`) are gitignored.
+- Generate a unique `JWT_SECRET` (>= 32 bytes) per environment; never commit it. In `prod` the
+  backend refuses to start without `JWT_SECRET`. Bootstrap admin requires a BCrypt
+  `ADMIN_BOOTSTRAP_PASSWORD_HASH`, never a plaintext password.
+- `AUTH_RATE_LIMIT_MAX_ATTEMPTS` / `AUTH_RATE_LIMIT_WINDOW_SECONDS` configure the in-memory
+  sliding-window limiter on `/api/v1/auth/login` and `/api/v1/auth/forgot-password` (per IP + email).
+- `AUTH_DEV_RESET_TOKEN=true` (dev only) returns the generated single-use password reset token
+  in the `202` response so the forgot/reset-password flow can be tested without SMTP. Keep it
+  `false` in production, where no reset token is ever returned to the client.
 - Spring Boot does NOT automatically load `.env`; pass variables via shell, IDE run config,
   or Compose `environment:`. `application.yml` maps them explicitly with `${VAR:default}`.
 - `.env.dev` / `.env.prod` are intentionally not committed.
 - Never place secrets in `NEXT_PUBLIC_*` variables; those are embedded in the browser bundle.
 - Google AI and R2 placeholders are optional and not bound to any bean in Phase 0.
+
+## Gmail SMTP (password reset)
+`MAIL_ENABLED=true` enables reset emails via `spring.mail.*` / `app.mail.*` (see `.env.example`). Use a 16-character Gmail App Password in `MAIL_PASSWORD`, never the Gmail account password. `MAIL_FROM` should match `MAIL_USERNAME`.
