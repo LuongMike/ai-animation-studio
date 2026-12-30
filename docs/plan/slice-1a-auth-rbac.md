@@ -47,7 +47,7 @@ comparisons scattered across code.
 | Permission | USER | PROVIDER | MODERATOR | ADMIN | Used in |
 | --- | :---: | :---: | :---: | :---: | --- |
 | `profile:read`, `profile:write` | ✓ | ✓ | ✓ | ✓ | FR-U01/U02 |
-| `credential:manage` | ✓ | ✓ | — | — | 1B (FR-U03–U07) |
+| `credential:manage` | ✓ | ✓ | — | ✓ | 1B (FR-U03–U07); granted to ADMIN in V9 |
 | `asset:read`, `asset:write` | ✓ | ✓ | ✓ | ✓ | 1C / 5A |
 | `project:read`, `project:write` | ✓ | ✓ | — | — | 2A–3F |
 | `marketplace:buy` | ✓ | ✓ | ✓ | ✓ | 4B |

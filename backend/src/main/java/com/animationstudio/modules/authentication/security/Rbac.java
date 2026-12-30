@@ -13,6 +13,7 @@ public final class Rbac {
 
     public static final String P_PROFILE_READ = "profile:read";
     public static final String P_PROFILE_WRITE = "profile:write";
+    public static final String P_CREDENTIAL_MANAGE = "credential:manage";
     public static final String P_ADMIN_USERS_READ = "admin:users:read";
     public static final String P_ADMIN_USERS_WRITE = "admin:users:write";
     public static final String P_ADMIN_ROLES_WRITE = "admin:roles:write";
