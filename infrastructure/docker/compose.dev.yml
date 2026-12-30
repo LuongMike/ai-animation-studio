@@ -15,7 +15,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-${DB_USERNAME:-studio}}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-${DB_PASSWORD:?POSTGRES_PASSWORD or DB_PASSWORD must be set}}
     ports:
-      - "${POSTGRES_PORT:-${DB_PORT:-5432}}:5432"
+      - "${POSTGRES_PORT:-${DB_PORT:-5433}}:5432"
     volumes:
       - postgres_dev_data:/var/lib/postgresql/data
     healthcheck:
@@ -62,7 +62,7 @@ services:
       REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
       REDIS_REQUIRED: ${REDIS_REQUIRED:-false}
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3031,http://127.0.0.1:3031}
       SERVER_FORWARD_HEADERS_STRATEGY: ${SERVER_FORWARD_HEADERS_STRATEGY:-none}
       GOOGLE_AI_API_KEY: ${GOOGLE_AI_API_KEY:-}
       R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
@@ -93,9 +93,9 @@ services:
         required: false
     environment:
       BACKEND_INTERNAL_URL: http://backend:8080
-      FRONTEND_PORT: 3000
+      FRONTEND_PORT: 3031
     ports:
-      - "${FRONTEND_PORT:-3000}:3000"
+      - "${FRONTEND_PORT:-3031}:3000"
     depends_on:
       backend:
         condition: service_healthy
