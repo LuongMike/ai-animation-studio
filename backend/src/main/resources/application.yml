@@ -130,6 +130,8 @@ app:
     enabled: ${MAIL_ENABLED:false}
     from: ${MAIL_FROM:}
     reset-page-url: ${MAIL_RESET_PAGE_URL:http://localhost:3031/reset-password}
+  credentials:
+    encryption-key: ${CREDENTIAL_ENCRYPTION_KEY:}
   integration:
     google-ai:
       api-key: ${GOOGLE_AI_API_KEY:}

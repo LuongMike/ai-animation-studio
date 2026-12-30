@@ -138,3 +138,43 @@ export interface PagedResponse<T> {
   number: number;
   size: number;
 }
+
+export interface CredentialProfile {
+  id: string;
+  name: string;
+  capability: string;
+  maskedSecret: string;
+  gcpProjectId: string | null;
+  gcpRegion: string | null;
+  status: string;
+  lastValidatedAt: string | null;
+  createdAt: string;
+}
+
+export interface CapabilityProfile {
+  code: string;
+  label: string;
+  description: string;
+  configured: boolean;
+}
+
+export interface CredentialRequest {
+  name: string;
+  capability: string;
+  secret: string;
+  gcpProjectId?: string;
+  gcpRegion?: string;
+}
+
+export interface CredentialValidation {
+  id: string;
+  capability: string;
+  status: string;
+  message: string;
+}
+
+export interface CredentialModel {
+  id: string;
+  displayName: string;
+  capability: string;
+}

@@ -18,6 +18,11 @@ import type {
   RolePermissionMatrix,
   UserPermissionsResponse,
   UpdateRolePermissionsRequest,
+  CredentialProfile,
+  CapabilityProfile,
+  CredentialRequest,
+  CredentialValidation,
+  CredentialModel,
 } from '@/types/auth';
 
 const SYSTEM_HEALTH_PATH = '/api/v1/system/health';
@@ -26,6 +31,7 @@ const USERS_PATH = '/api/v1/users';
 const ADMIN_USERS_PATH = '/api/v1/admin/users';
 const ADMIN_PERMISSIONS_PATH = '/api/v1/admin/permissions';
 const ADMIN_LOGS_PATH = '/api/v1/admin/logs';
+const CREDENTIALS_PATH = '/api/v1/credentials';
 
 function apiUrl(path: string): string {
   const base = clientConfig.apiBaseUrl.replace(/\/$/, '');
@@ -204,6 +210,19 @@ export const apiClient = {
       method: 'PUT',
       ...jsonBody(body),
     }),
+
+  listCredentials: () => request<CredentialProfile[]>(CREDENTIALS_PATH),
+  listCapabilities: () => request<CapabilityProfile[]>(`${CREDENTIALS_PATH}/capabilities`),
+  createCredential: (body: CredentialRequest) =>
+    request<CredentialProfile>(CREDENTIALS_PATH, { method: 'POST', ...jsonBody(body) }),
+  updateCredential: (id: string, body: CredentialRequest) =>
+    request<CredentialProfile>(`${CREDENTIALS_PATH}/${id}`, { method: 'PUT', ...jsonBody(body) }),
+  validateCredential: (id: string) =>
+    request<CredentialValidation>(`${CREDENTIALS_PATH}/${id}/validate`, { method: 'POST' }),
+  listCredentialModels: (id: string) =>
+    request<CredentialModel[]>(`${CREDENTIALS_PATH}/${id}/models`),
+  deleteCredential: (id: string) =>
+    request<void>(`${CREDENTIALS_PATH}/${id}`, { method: 'DELETE' }),
 
   listAuditLogs: (query: AuditLogQuery = {}) => {
     const params = new URLSearchParams();
