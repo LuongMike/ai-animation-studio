@@ -22,12 +22,19 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
+  mail:
+    host: localhost
+    port: 2525
+    username: test
+    password: test
 
 management:
   endpoint:
     health:
       show-details: never
   health:
+    mail:
+      enabled: false
     redis:
       enabled: false
 
@@ -35,3 +42,21 @@ logging:
   level:
     root: WARN
     com.animationstudio: INFO
+
+app:
+  mail:
+    enabled: false
+    from: no-reply@animation-studio.local
+    reset-page-url: http://localhost:3031/reset-password
+  security:
+    jwt:
+      secret: test-only-jwt-secret-value-that-is-long-enough-for-hs256-signing-0001
+      issuer: https://animation-studio-test.local
+    rate-limit:
+      max-attempts: 5
+      window-seconds: 300
+    dev-reset-token: true
+  data-init:
+    enabled: false
+  bootstrap-admin:
+    enabled: false

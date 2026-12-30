@@ -34,8 +34,8 @@ class SystemHealthControllerTest {
     }
 
     @Test
-    void otherEndpointsAreDeniedUntilAuthenticationIsIntroduced() throws Exception {
+    void unknownEndpointsAreDeniedByDefault() throws Exception {
         mockMvc.perform(get("/api/v1/unknown"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 }

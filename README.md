@@ -1,8 +1,10 @@
 # AI Animation Studio
 
-Phase 0 — Project Foundation for a Modular Monolith AI Animation Studio platform.
+Modular Monolith for an AI Animation Studio platform. Phase 0 delivers the technical
+foundation; Slice 1A delivers Authentication, stateless JWT, and database-backed RBAC.
 
-> Phase 0 is strictly technical foundation. No business features are implemented yet.
+> Business features beyond identity/RBAC (assets, AI generation, marketplace, video
+> editing) remain out of scope until later slices.
 
 ## Stack
 
@@ -15,13 +17,15 @@ Phase 0 — Project Foundation for a Modular Monolith AI Animation Studio platfo
 
 ## Quick start (local, without Docker)
 
-1. Copy `.env.example` to `.env` and fill in local PostgreSQL values (never commit `.env`).
-2. Backend: `cd backend && ./mvnw spring-boot:run` (Windows: `.\mvnw.cmd spring-boot:run`)
-   - Default profile `dev`; override with `SPRING_PROFILES_ACTIVE`.
-   - Spring Boot does not read `.env` automatically; export the `DB_*` variables in your shell.
-   - Health: `GET http://localhost:8080/actuator/health`
-3. Frontend: `cd frontend && npm install && npm run dev`
-   - `http://localhost:3000`
+1. Copy `.env.example` to `.env` and fill in local PostgreSQL values plus a generated
+   `JWT_SECRET` (>= 32 bytes; never commit `.env`).
+2. Backend: `powershell -ExecutionPolicy Bypass -File scripts/run-backend-dev.ps1`
+   - Loads the root `.env` into the process and runs `backend/mvnw.cmd spring-boot:run`
+     (Spring Boot does not read `.env` automatically).
+   - Default profile `dev`, port `${BACKEND_PORT:-8081}` (local `.env` sets `BACKEND_PORT=8081`).
+   - Health: `GET http://localhost:8081/actuator/health`.
+3. Frontend: `cd frontend && npm install && npm run dev -- -p 3031`
+   - `http://localhost:3031`
 
 ## Quick start (Docker Compose)
 
@@ -65,6 +69,9 @@ daemon availability separately.
 - [Database design](docs/database/database-design.md)
 - [Environment setup](docs/deployment/environment-setup.md)
 - [Local development](docs/deployment/local-development.md)
+- [Slice implementation roadmap](docs/plan/slice-roadmap.md)
+- [Slice 1A detailed design: Auth, JWT & RBAC](docs/plan/slice-1a-auth-rbac.md)
 - [ADRs](docs/decisions/ADR-001-modular-monolith.md)
+- [ADR-004: Platform-Owned Pipeline, Strict BYOK](docs/decisions/ADR-004-platform-pipeline-strict-byok.md)
 
 See [AGENTS.md](AGENTS.md) for agent instructions and skill discovery.
